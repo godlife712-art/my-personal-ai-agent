@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Personal AI Agent</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10131d;color:white;font-family:Arial}
+header{padding:20px;background:#191e2c}
+header h2{color:#8b9cff;margin:0}
+main{max-width:850px;margin:auto;padding:20px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px}
+.card{background:#1c2333;padding:20px;border-radius:14px;cursor:pointer}
+.card h3{font-size:16px}
+.card p{color:#aab1c5;font-size:13px}
+button{background:#788bff;color:white;border:0;padding:12px;border-radius:8px}
+#chat{display:none;margin-top:20px;background:#1c2333;padding:15px;border-radius:14px}
+#messages{height:250px;overflow:auto;padding:10px;background:#10131d;border-radius:10px;margin-bottom:12px}
+#question{width:75%;padding:12px;border-radius:8px;border:0}
+.message{padding:9px;margin:8px 0;background:#29334a;border-radius:8px}
+</style>
+</head>
+<body>
+<header>
+<h2>🤖 MY PERSONAL AI AGENT</h2>
+<p>Your personal cloud workspace</p>
+</header>
+<main>
+<h1>Welcome to Your Dashboard</h1>
+<p>Choose what you want your AI Agent to do.</p>
+<div class="cards">
+<div class="card" onclick="openChat()">
+<h3>🤖 AI Assistant</h3>
+<p>Open AI Chat</p>
+</div>
+<div class="card"><h3>📱 Social Media</h3><p>Facebook and Instagram</p></div>
+<div class="card"><h3>✅ Task Manager</h3><p>Manage your tasks</p></div>
+<div class="card"><h3>🔎 Research Agent</h3><p>Research information</p></div>
+<div class="card"><h3>💼 Business Assistant</h3><p>Business workspace</p></div>
+<div class="card"><h3>⚙️ Automation</h3><p>Manage workflows</p></div>
+</div>
+
+<section id="chat">
+<h2>🤖 AI Assistant Chat</h2>
+<div id="messages">
+<div class="message">Hello! Welcome to your AI Assistant.</div>
+</div>
+<input id="question" placeholder="Type your message...">
+<button onclick="sendMessage()">Send</button>
+<br><br>
+<button onclick="closeChat()">Back to Dashboard</button>
+</section>
+</main>
+<script>
+function openChat(){
+document.getElementById("chat").style.display="block";
+document.getElementById("chat").scrollIntoView();
+}
+function closeChat(){
+document.getElementById("chat").style.display="none";
+}
+function sendMessage(){
+let input=document.getElementById("question");
+let value=input.value.trim();
+if(!value)return;
+let messages=document.getElementById("messages");
+let msg=document.createElement("div");
+msg.className="message";
+msg.textContent="You: "+value;
+messages.appendChild(msg);
+let reply=document.createElement("div");
+reply.className="message";
+reply.textContent="AI: Your chat interface is working. AI connection will be added next.";
+messages.appendChild(reply);
+input.value="";
+messages.scrollTop=messages.scrollHeight;
+}
+</script>
+</body>
+</html>
